@@ -18,6 +18,17 @@
   --t1:#fff;--t2:#b9c8ff;--dsub:#8ea2cf;--dline:#02050c;--led:#2fd68a;
   --d1:#1d2743;--d2:#172038;--dock:rgba(18,26,46,.92);--chrome:#0e1526;
 }
+[data-theme="navygold"]{
+  --name:"Navy & Gold";--mute:1;
+  --bg:#fbfaf7;
+  --txt:#1b2438;--sub:#4d5870;--dim:#5c6780;
+  --tray:#eceff4;--sh:rgba(20,35,70,.20);--edge:#ffffff;--well:#fbfcfe;
+  --k1:#f3f6fb;--k2:#d9e0ec;--ktxt:#1b2438;--hl:#ffffff;--lip:#8e9bb3;--kbor:#aeb9cc;
+  --brand:linear-gradient(180deg,#264682,#162c55);--blip:#0b1730;--bglow:rgba(20,35,70,.30);--btxt:#ffffff;
+  --bez1:#2a3a5c;--bez2:#121b30;--disp:#0e1628;
+  --t1:#ffffff;--t2:#d3dae6;--p1:#f5c451;--p2:#7fd6f0;--dsub:#a9b4c9;--dline:#000000;--led:#f5c451;
+  --d1:#f3f6fb;--d2:#e4e9f1;--dock:#fbfaf7;--chrome:#fbfaf7;
+}
 [data-theme="original"]{
   --name:"Original";--mute:1;
   --bg:radial-gradient(circle at 8% 8%,rgba(36,135,247,.14),transparent 27%),radial-gradient(circle at 94% 14%,rgba(128,51,238,.12),transparent 28%),linear-gradient(180deg,#eef6ff 0%,#f8fbff 45%,#eef5ff 100%);
@@ -211,11 +222,11 @@
 /* ================= BASE ================= */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--chrome)}
-body{margin:0;color:var(--Ttxt);min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);background-attachment:fixed;transition:color .25s}
+body{margin:0;color:var(--Ttxt);min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);transition:color .25s}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
-.app{width:min(100%,560px);margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 10px calc(96px + env(safe-area-inset-bottom))}
+.app{width:min(100%,560px);margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column}
 
 /* top bar */
 .top{display:flex;align-items:center;gap:8px;padding:2px 2px 8px}
@@ -408,7 +419,8 @@ body.sheet-custom .app{padding-bottom:62vh}
 
 /* ================= MUTED + GLASS FINISH ================= */
 /* Soften every theme ~20% so colours are less loud */
-html{filter:saturate(calc(var(--mute,.8) * var(--u-sat,1))) hue-rotate(var(--u-hue,0deg)) brightness(var(--u-bright,1))}
+/* Only filter the page when it is actually needed: a full-page filter makes scrolling slow */
+html.ufilter{filter:saturate(calc(var(--mute,.8) * var(--u-sat,1))) hue-rotate(var(--u-hue,0deg)) brightness(var(--u-bright,1))}
 .logo img{filter:hue-rotate(calc(var(--u-hue,0deg) * -1))}
 .key.on,.copy,.theme-btn,.sheet .dbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 var(--blip),0 4px 10px color-mix(in srgb,var(--bglow) 45%,transparent)}
 .copy{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 var(--blip),0 8px 16px color-mix(in srgb,var(--bglow) 50%,transparent)}
@@ -417,17 +429,12 @@ html{filter:saturate(calc(var(--mute,.8) * var(--u-sat,1))) hue-rotate(var(--u-h
 /* Soft colour blobs behind everything so the glass has something to show through */
 body{position:relative;isolation:isolate}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--u-shade,transparent);transition:background .15s}
-body:before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
-  background:radial-gradient(35% 25% at 15% 30%,color-mix(in srgb,var(--bez1) 55%,transparent),transparent 70%),
-             radial-gradient(30% 22% at 85% 55%,color-mix(in srgb,var(--blip) 45%,transparent),transparent 70%),
-             radial-gradient(40% 25% at 30% 85%,color-mix(in srgb,var(--bez2) 45%,transparent),transparent 70%);
-  filter:blur(30px)}
+/* (blurred colour blobs removed for speed) */
 
 /* Frosted glass trays */
 .tray{
   background:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 45%,rgba(255,255,255,0) 100%),
              color-mix(in srgb,var(--tray) var(--u-glass,62%),transparent);
-  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   border:1px solid rgba(255,255,255,.14);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 3px 9px color-mix(in srgb,var(--sh) 70%,transparent),0 6px 16px rgba(0,0,0,.12)}
 
@@ -450,12 +457,9 @@ body:before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
 .well{border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(0,0,0,.06),transparent 40%),var(--well)}
 
 /* Drawers, dock and theme sheet: frosted glass */
-details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),color-mix(in srgb,var(--d1) calc(var(--u-glass,62%) + 8%),transparent);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14)}
-.dock{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--dock) calc(var(--u-glass,62%) + 8%),transparent);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.18)}
-.sheet{background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%),color-mix(in srgb,var(--d1) 80%,transparent);
-  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border-top:1px solid rgba(255,255,255,.25)}
+details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),color-mix(in srgb,var(--d1) calc(var(--u-glass,62%) + 8%),transparent);border:1px solid rgba(255,255,255,.14)}
+.dock{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--dock) calc(var(--u-glass,62%) + 8%),transparent);border:1px solid rgba(255,255,255,.18)}
+.sheet{background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%),var(--d1);border-top:1px solid rgba(255,255,255,.25)}
 .sw{border:1px solid rgba(255,255,255,.18)}
 
 /* ===== user text settings ===== */
@@ -486,6 +490,26 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
 .resetall{width:100%;margin-top:14px;min-height:50px;border:0;border-radius:14px;font-size:calc(14px * var(--u-fs,1));font-weight:900;
   color:#b42318;background:linear-gradient(180deg,#fff,#fdeceb);box-shadow:inset 0 1px 0 #fff,0 3px 0 #e8b4b0}
 .resetall.armed{color:#fff;background:linear-gradient(180deg,#ef4444,#b91c1c);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #7f1d1d}
+
+/* ===== v1.18 layout: payments first, quote button in page, clear tax buttons ===== */
+.dock{position:static;transform:none;width:auto;left:auto;bottom:auto;margin-top:12px;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+.pay{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pay .pl{display:block;font-size:calc(12px * var(--u-fs,1));font-weight:850;letter-spacing:.3px;text-transform:uppercase}
+.pay .ps{display:block;font-size:calc(11px * var(--u-fs,1));font-weight:650;color:var(--dsub);margin-top:2px}
+.pay b{font-size:calc(clamp(24px,8vw,32px) * var(--u-fs,1));font-weight:900;letter-spacing:-1px;white-space:nowrap}
+.pay.p1 .pl,.pay.p1 b{color:var(--p1,var(--t1))}
+.pay.p2 .pl,.pay.p2 b{color:var(--p2,var(--t2))}
+.pgroove{height:2px;margin:9px 0;background:var(--dline);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.dfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:calc(13px * var(--u-fs,1));font-weight:700;color:var(--dsub)}
+.dfoot b{color:var(--t1);font-weight:850}
+.dfoot b.empty{opacity:.4}
+.dfoot .led{font-size:inherit;letter-spacing:0;text-transform:none;font-weight:700;color:var(--dsub)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px 0 12px}
+.tog .pill{font-size:calc(11px * var(--u-fs,1));font-weight:900;padding:4px 8px;border-radius:99px;background:var(--tray);color:var(--Tsub);box-shadow:inset 0 1px 3px var(--sh)}
+.tog[aria-pressed="true"] .pill{background:var(--brand);color:var(--Tb);box-shadow:none}
+[data-theme="navygold"] .key,[data-theme="navygold"] .icon-key:not(.theme-btn){border:1px solid var(--kbor);box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--lip),0 5px 8px rgba(20,35,70,.22)}
+[data-theme="navygold"] .key.on{border-color:#0b1730;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 var(--blip),0 5px 8px rgba(20,35,70,.3)}
+[data-theme="navygold"] .tray{background:var(--tray)}
 </style>
 </head>
 <body>
@@ -501,15 +525,13 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
   <!-- RESULT -->
   <div class="bezel" id="paymentSummary" data-insight-section="payment summary">
     <div class="display" aria-live="polite">
-      <div class="d1">
-        <div><div class="cap"><span class="led" id="readyLed"><i></i>Total estimate</span></div>
-          <div class="total num empty" id="totalEstimate">TT$0.00</div></div>
-        <div class="profit-mini"><small>PROFIT · ROI</small><span class="num" id="profit">—</span></div>
-      </div>
+      <div class="pay p1"><div><span class="pl">1st payment</span><span class="ps">Online, before order</span></div><b class="num" id="payOnline">—</b></div>
+      <div class="pgroove"></div>
+      <div class="pay p2"><div><span class="pl">2nd payment</span><span class="ps">JetPak, on delivery</span></div><b class="num" id="payJetpak">—</b></div>
       <div class="groove"></div>
-      <div class="split">
-        <div><span>1st · pay online</span><b class="num" id="payOnline">—</b></div>
-        <div><span>2nd · JetPak on delivery</span><b class="num" id="payJetpak">—</b></div>
+      <div class="dfoot">
+        <span class="led" id="readyLed"><i></i>Total <b class="num empty" id="totalEstimate">TT$0.00</b></span>
+        <span>Profit <b class="num" id="profit">—</b></span>
       </div>
     </div>
   </div>
@@ -536,14 +558,16 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
 
   <!-- TAXES -->
   <div class="tray" data-insight-section="taxes">
-    <div class="cap"><span>Taxes &amp; duties</span><em>tap to switch on / off</em></div>
-    <div class="krow tax">
-      <button class="key lkey" type="button" data-tax="includeDuty" aria-pressed="true"><i></i>Duty</button>
+    <div class="cap"><span>Customs duty</span><em>pick one</em></div>
+    <div class="krow" role="group" aria-label="Customs duty">
+      <button class="key" data-duty="0" type="button">No duty</button>
       <button class="key" data-duty="20" type="button" aria-label="Duty 20%">20%</button>
       <button class="key" data-duty="30" type="button" aria-label="Duty 30%">30%</button>
-      <span class="sep" aria-hidden="true"></span>
-      <button class="key lkey" type="button" data-tax="includeVat" aria-pressed="true"><i></i>VAT<small>12.5%</small></button>
-      <button class="key lkey" type="button" data-tax="includeOpt" aria-pressed="true"><i></i>Online<small>7%</small></button>
+    </div>
+    <div class="cap" style="margin-top:9px"><span>Other taxes</span><em>tap to turn on / off</em></div>
+    <div class="krow">
+      <button class="key tog" type="button" data-tax="includeVat" aria-pressed="true"><span>VAT 12.5%</span><b class="pill">ON</b></button>
+      <button class="key tog" type="button" data-tax="includeOpt" aria-pressed="true"><span>Online tax 7%</span><b class="pill">ON</b></button>
     </div>
   </div>
 
@@ -557,6 +581,12 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
       <button class="key lkey" id="limitedDeal" type="button" aria-pressed="false"><i></i>🏷️ Deal<small>Amazon</small></button>
     </div>
   </div>
+
+  <div class="dock">
+  <button class="copy dim" id="copyBtn" type="button" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+    Copy quote for customer</button>
+</div>
 
   <!-- BELOW THE FOLD -->
   <div class="more">More</div>
@@ -588,12 +618,8 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
       <div class="krow ubtns"><button class="key" id="usageShareBtn" type="button">Share</button><button class="key" id="usageCopyBtn" type="button">Copy</button><button class="key" id="usageClearBtn" type="button">Clear</button></div>
     </div>
   </details>
-</div>
 
-<div class="dock">
-  <button class="copy dim" id="copyBtn" type="button" aria-disabled="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-    Copy quote for customer</button>
+
 </div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="themeSheet" data-insight-section="colours" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
@@ -722,8 +748,8 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
     $("feesMeta").textContent=r?feeText(r.packageTotal):"";
     $("dutyRateLabel").textContent=state.dutyRate+"%";
     $("dutyRow").classList.toggle("off",!state.includeDuty);$("vatRow").classList.toggle("off",!state.includeVat);$("optRow").classList.toggle("off",!state.includeOpt);
-    $$("[data-tax]").forEach(b=>b.setAttribute("aria-pressed",String(!!state[b.dataset.tax])));
-    $$("[data-duty]").forEach(b=>{b.classList.toggle("on",state.includeDuty&&Number(b.dataset.duty)===Number(state.dutyRate));b.classList.toggle("off",!state.includeDuty)});
+    $$("[data-tax]").forEach(b=>{const on=!!state[b.dataset.tax];b.setAttribute("aria-pressed",String(on));const p=b.querySelector(".pill");if(p)p.textContent=on?"ON":"OFF"});
+    $$("[data-duty]").forEach(b=>{const d=Number(b.dataset.duty);b.classList.toggle("on",d===0?!state.includeDuty:(state.includeDuty&&d===Number(state.dutyRate)))});
     $$("[data-rate]").forEach(b=>b.classList.toggle("on",Number(b.dataset.rate)===Number(state.streetRate)));
     $("wUnitBtn").innerHTML=state.weightUnit.toUpperCase()+"<span>⇄ "+(state.weightUnit==="lbs"?"KG":"LBS")+"</span>";
     $("cUnitBtn").innerHTML=state.costUnit+"<span>⇄ "+(state.costUnit==="USD"?"GBP":"USD")+"</span>";
@@ -759,7 +785,7 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
     if(state.valueUSD!==null)$("onlineCost").value=(state.costUnit==="GBP"?state.valueUSD/GBP_TO_USD:state.valueUSD).toFixed(2);render()});
   $$("[data-rate]").forEach(b=>b.addEventListener("click",()=>{state.streetRate=Number(b.dataset.rate);render()}));
   $$("[data-tax]").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.tax]=!state[b.dataset.tax];render()}));
-  $$("[data-duty]").forEach(b=>b.addEventListener("click",()=>{state.dutyRate=Number(b.dataset.duty);state.includeDuty=true;render()}));
+  $$("[data-duty]").forEach(b=>b.addEventListener("click",()=>{const d=Number(b.dataset.duty);if(d===0)state.includeDuty=false;else{state.dutyRate=d;state.includeDuty=true}render()}));
   $$(".delivery").forEach(b=>b.addEventListener("click",e=>{
     if(e.target.id==="customDays")return;
     const m=String(b.dataset.days);
@@ -770,9 +796,6 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
   $("limitedDeal").addEventListener("click",()=>{state.limitedDeal=!state.limitedDeal;render()});
   $("ttdBtn").addEventListener("click",()=>{state.currencyView="TTD";render()});
   $("usdBtn").addEventListener("click",()=>{state.currencyView="USD";render()});
-  function alignDock(){const vp=window.visualViewport;if(!vp)return;document.documentElement.style.setProperty("--keyboard-gap",Math.ceil(Math.max(0,window.innerHeight-(vp.height+vp.offsetTop)))+"px")}
-  if(window.visualViewport){visualViewport.addEventListener("resize",alignDock);visualViewport.addEventListener("scroll",alignDock)}
-  window.addEventListener("resize",alignDock);alignDock();
   $("copyBtn").addEventListener("click",copy);
   $("resetBtn").addEventListener("click",()=>{
     Object.assign(state,{weightLbs:null,valueUSD:null,deliveryMode:"3",customDays:null,limitedDeal:false});
@@ -792,14 +815,14 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
     }catch(e){}
   }
   // ---------- THEMES ----------
-  const FAMILY=["original","sky","rose","mint","peach","graphite","royal"];
+  const FAMILY=["navygold","original","sky","rose","mint","peach","graphite","royal"];
   const PRO=["ctp-latte", "ctp-mocha", "nord-light", "nord", "dracula", "rp-dawn", "rp", "tokyo", "sol-light", "gruvbox", "m3", "ios"];
   const PRO_SRC={"ctp-latte": "Catppuccin", "ctp-mocha": "Catppuccin", "nord-light": "Nord", "nord": "Nord", "dracula": "Dracula", "rp-dawn": "Ros\u00e9 Pine", "rp": "Ros\u00e9 Pine", "tokyo": "Tokyo Night", "sol-light": "Solarized", "gruvbox": "Gruvbox", "m3": "Material Design 3", "ios": "Apple HIG"};
-  const THEMES=[["ctp-latte","Catppuccin Latte"],["ctp-mocha","Catppuccin Mocha"],["nord-light","Nord Snow Storm"],["nord","Nord Polar Night"],["dracula","Dracula"],["rp-dawn","Rosé Pine Dawn"],["rp","Rosé Pine"],["tokyo","Tokyo Night"],["sol-light","Solarized Light"],["gruvbox","Gruvbox Dark"],["m3","Material 3"],["ios","iOS System"],["original","Original"],["sky","Sky Breeze"],["rose","Rose Quartz"],["mint","Mint Fresh"],["peach","Peach Glow"],["graphite","Graphite Pro"],["royal","Royal Night"],["neon","Midnight Neon"],["bubblegum","Bubblegum Pop"],["mango","Mango Sunrise"],["ocean","Ocean Splash"],["lime","Lime Pop"],
+  const THEMES=[["navygold","Navy & Gold"],["ctp-latte","Catppuccin Latte"],["ctp-mocha","Catppuccin Mocha"],["nord-light","Nord Snow Storm"],["nord","Nord Polar Night"],["dracula","Dracula"],["rp-dawn","Rosé Pine Dawn"],["rp","Rosé Pine"],["tokyo","Tokyo Night"],["sol-light","Solarized Light"],["gruvbox","Gruvbox Dark"],["m3","Material 3"],["ios","iOS System"],["original","Original"],["sky","Sky Breeze"],["rose","Rose Quartz"],["mint","Mint Fresh"],["peach","Peach Glow"],["graphite","Graphite Pro"],["royal","Royal Night"],["neon","Midnight Neon"],["bubblegum","Bubblegum Pop"],["mango","Mango Sunrise"],["ocean","Ocean Splash"],["lime","Lime Pop"],
     ["grape","Grape Soda"],["carnival","Carnival Fete"],["cotton","Cotton Candy"],["arcade","Arcade Glow"],["sunset","Sunset Vibes"]];
   const THEME_KEY="byso_theme_v2";
   function applyTheme(id){
-    if(!THEMES.some(t=>t[0]===id))id="original";
+    if(!THEMES.some(t=>t[0]===id))id="navygold";
     document.documentElement.dataset.theme=id;
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue("--chrome").trim()||"#0e1526";
@@ -807,6 +830,12 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
     const n=THEMES.find(t=>t[0]===id)[1];$("themeNow").textContent="Now using: "+n;
     try{localStorage.setItem(THEME_KEY,id)}catch(e){}
     syncBars();
+    if(typeof updFilter==="function")updFilter();
+  }
+  function updFilter(){
+    const mute=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mute"))||.8;
+    const need=mute!==1||(typeof U==="object"&&(U.sat!==100||U.hue!==0||U.bright!==100));
+    document.documentElement.classList.toggle("ufilter",need);
   }
   const swHTML=([id,name])=>
     '<button class="sw" type="button" data-theme="'+id+'" aria-label="'+name+' theme"><div class="mini"><div class="mdisp"><span>TT$730.00</span></div>'+
@@ -861,6 +890,7 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
     if(typeof paintCards==="function")paintCards();
     try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(U))}catch(e){}
     if(typeof syncBars==="function")syncBars();
+    updFilter();
   }
   [["uShade","shade"],["uSat","sat"],["uHue","hue"],["uGlass","glass"],["uBright","bright"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{U[k]=Number(e.target.value);applyCustom()}));
   $("uReset").addEventListener("click",()=>{U=Object.assign({},DEF,{cards:{}});applyCustom();toast("Sliders reset")});
@@ -878,7 +908,7 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
   // ---------- PER-CARD COLOURS ----------
   const trays=[...document.querySelectorAll(".app > .tray")];
   const SECS=[["price","Price",()=>[$("paymentSummary")]],["inputs","Weight & cost",()=>[trays[0]]],["rate","Rate",()=>[trays[1]]],
-    ["taxes","Taxes",()=>[trays[2]]],["delivery","Delivery",()=>[trays[3]]],["more","More",()=>[...$$("details.drawer")]],["dock","Copy bar",()=>[document.querySelector(".dock")]]];
+    ["taxes","Taxes",()=>[trays[2]]],["delivery","Delivery",()=>[trays[3]]],["more","More",()=>[...$$("details.drawer")]]];
   const SOFT=[["#dbeafe","Sky"],["#ede9fe","Lavender"],["#fce7f3","Pink"],["#ffedd5","Peach"],["#fef9c3","Lemon"],["#dcfce7","Mint"],["#cffafe","Aqua"],["#f1f5f9","Cloud"],["#ffffff","White"]];
   const BOLD=[["#2563eb","Blue"],["#4f46e5","Indigo"],["#7c3aed","Purple"],["#c026d3","Magenta"],["#dc2626","Red"],["#ea580c","Orange"],["#16a34a","Green"],["#0d9488","Teal"],["#334155","Slate"],["#111827","Black"]];
   let curSec="price";
@@ -938,11 +968,14 @@ details.drawer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,
       return;
     }
     clearTimeout(armT);
-    U=Object.assign({},DEF,{cards:{}});applyCustom();applyTheme("original");
+    U=Object.assign({},DEF,{cards:{}});applyCustom();applyTheme("navygold");
     $$(".resetall").forEach(x=>{x.classList.remove("armed");x.textContent="↺ Reset everything to normal"});
     toast("Everything back to normal");
   }));
-  let saved="original";try{saved=localStorage.getItem(THEME_KEY)||"original"}catch(e){}
+  let saved="navygold";try{
+    // v1.18: switch everyone to the new Navy & Gold look once; they can still pick any theme after
+    if(localStorage.getItem("byso_v118_theme")!=="1"){localStorage.setItem(THEME_KEY,"navygold");localStorage.setItem("byso_v118_theme","1")}
+    saved=localStorage.getItem(THEME_KEY)||"navygold"}catch(e){}
   applyTheme(saved);
 })();
 </script>
